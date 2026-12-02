@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Metrics Dashboard — Business Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>📊 Real-Time Metrics Dashboard</h1>
+        <p>Dasbor Analitik Bisnis Interaktif &amp; Ekspor Laporan CSV</p>
+      </div>
+      <div class="toolbar">
+        <select id="periodSelect">
+          <option value="7">7 Hari Terakhir</option>
+          <option value="30" selected>30 Hari Terakhir</option>
+          <option value="90">90 Hari Terakhir</option>
+        </select>
+        <button id="liveStreamBtn" class="btn btn-outline">Stream: OFF</button>
+        <button id="exportCsvBtn" class="btn btn-primary">Unduh CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <span>Total Pendapatan</span>
+        <strong id="kpiRevenue">Rp 0</strong>
+      </div>
+      <div class="card kpi-card">
+        <span>Total Transaksi</span>
+        <strong id="kpiOrders">0</strong>
+      </div>
+      <div class="card kpi-card">
+        <span>Tingkat Konversi</span>
+        <strong id="kpiConv">0%</strong>
+      </div>
+      <div class="card kpi-card">
+        <span>Rata-rata Nilai Order</span>
+        <strong id="kpiAvg">Rp 0</strong>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <h2>Tren Pendapatan per Segmen</h2>
+        <p class="sub">Grafik interaktif berdasarkan rentang periode yang dipilih.</p>
+        <div id="barChart" class="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <h2>Ringkasan Dataset</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Segmen</th>
+                <th>Order</th>
+                <th>Pendapatan</th>
+              </tr>
+            </thead>
+            <tbody id="datasetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demo Interaktif oleh <a href="https://azharpemula.github.io/portofolio/" target="_blank" rel="noopener">Muhammad Azhar Firdaus</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
